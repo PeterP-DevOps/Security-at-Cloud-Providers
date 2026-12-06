@@ -1,0 +1,43 @@
+# Terraform providers and cache
+**/.terraform/*
+
+# Terraform state and backups
+**/*.tfstate
+**/*.tfstate.*
+**/terraform.tfstate
+**/terraform.tfstate.backup
+
+# Terraform plans
+**/*.tfplan
+
+# Terraform variables and secrets
+**/terraform.tfvars
+**/*.tfvars
+**/*.auto.tfvars
+
+# Private keys and certificates
+**/*.pem
+**/*.key
+
+# Environment files
+**/.env
+**/.env.*
+
+# Crash logs
+**/crash.log
+**/crash.*.log
+
+# IDE and OS
+.vscode/
+**/.DS_Store
+
+# Local backups
+**/*.backup
+**/*.bak
+**/*~
+
+# Temporary Let's Encrypt HTTP challenge
+Yandex-Cloud/static-site/.well-known/
+
+# Original downloaded copy, not used for deployment
+Yandex-Cloud/static-site/easyschooleng.ru/

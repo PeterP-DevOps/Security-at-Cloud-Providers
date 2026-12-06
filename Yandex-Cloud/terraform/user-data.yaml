@@ -1,0 +1,45 @@
+#cloud-config
+
+write_files:
+  - path: /usr/local/bin/setup-site.sh
+    permissions: '0755'
+    owner: root:root
+    content: |
+      #!/bin/bash
+      set -e
+
+      WEB_ROOT="/var/www/html"
+
+      mkdir -p "$WEB_ROOT"
+
+      cat > "$WEB_ROOT/index.html" <<HTML
+      <!DOCTYPE html>
+      <html lang="ru">
+      <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>Peter - LAMP High Availability</title>
+      </head>
+      <body>
+        <h1>LAMP High Availability Project</h1>
+        <p>Server: $(hostname)</p>
+        <img
+          src="https://lamp-ha-petr-20261129.storage.yandexcloud.net/images/site-image.png"
+          alt="Project image"
+          style="max-width: 700px; width: 100%;"
+        >
+      </body>
+      </html>
+      HTML
+
+      if systemctl list-unit-files | grep -q '^apache2.service'; then
+        systemctl enable --now apache2
+      elif systemctl list-unit-files | grep -q '^httpd.service'; then
+        systemctl enable --now httpd
+      else
+        echo "Apache service not found" >&2
+        exit 1
+      fi
+
+runcmd:
+  - /usr/local/bin/setup-site.sh
